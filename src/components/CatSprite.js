@@ -1,7 +1,36 @@
 import React from "react";
 
-export default function CatSprite() {
+export default function CatSprite(props) {
+  const { x = 0, y = 0, direction = 0,message,bubbleType } = props;
+
   return (
+    <div
+      style={{
+        position: "absolute",
+        transform: `translate(${x}px, ${y}px) rotate(${direction}deg)`,
+        transformOrigin: "center"
+      }}
+    >
+      {message && (
+        <div
+          style={{
+            position: "absolute",
+            top: -35,
+            left: 40,
+            padding: "4px 8px",
+            borderRadius: "12px",
+            background: "white",
+            border: "1px solid #ccc",
+            fontSize: "12px",
+            fontStyle: bubbleType === "think" ? "italic" : "normal",
+            whiteSpace: "nowrap",
+            boxShadow: "0 1px 4px rgba(0,0,0,0.2)"
+          }}
+        >
+          {bubbleType === "think" ? "💭 " : "💬 "}
+          {message}
+        </div>
+      )}
     <svg
       xmlns="http://www.w3.org/2000/svg"
       width="95.17898101806641"
@@ -180,5 +209,6 @@ export default function CatSprite() {
         </g>
       </g>
     </svg>
+    </div>
   );
 }
